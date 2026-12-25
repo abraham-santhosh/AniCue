@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;width:366px;background:#13151e;color:#f4f3fc;font:14px Arial;padding:18px}
+header,label,section{display:flex;justify-content:space-between;align-items:center;gap:7px}header{font:bold 22px Georgia;margin-bottom:14px}
+#preview{height:128px;background:radial-gradient(circle at 75% 32%,#ffdfaa 0 9%,transparent 9.5%),linear-gradient(164deg,transparent 54%,#383356 54% 62%,#232138 62%),linear-gradient(#7060af,#ffab87);border-radius:14px;display:grid;align-items:end;padding:12px 4px;font-size:21px;text-shadow:1px 2px 3px black;-webkit-text-stroke:2px black;paint-order:stroke fill}
+button,select,input[type=text]{background:#252836;color:inherit;border:1px solid #393b4b;border-radius:8px;padding:9px;min-width:0;flex:1}button,summary{cursor:pointer}button:hover,button.chosen{background:#57467c;border-color:#c5abff}#themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}label{padding:5px 0}input{accent-color:#c0a2ff}input[type=color]{border:0;background:none;width:36px}details{border-top:1px solid #333644;padding:11px 0}summary{font-weight:bold}section{margin-top:9px}small,#status{display:block;color:#c5bbdc;line-height:1.4;margin:8px 0}#status{color:#a9ebd2}input[type=file]{max-width:100%}
+details{margin-top:12px}button{overflow-wrap:anywhere}#line{text-align:center}</style>
+<header>AniCue</header>
+<div id=preview><div id=line></div></div>
+<div id=themes></div>
+<section><select id=font aria-label="Font"></select> Text<input type=color id=base> Accent<input type=color id=accent></section>
+<label>Size<input id=size type=range min=18 max=56><output id=num></output></label>
+<div id=status role=status></div>
+<details><summary>Theme studio</summary>
+<section><input id=name type=text placeholder="Theme name" maxlength=30><button id=save>Save</button><button id=export>Export</button></section>
+<small>Import theme JSON</small><input type=file id=import accept=".json">
+<small>AI design requires the local helper and Ollama.</small>
+<section><input type=text id=prompt placeholder="e.g. icy blue gothic"><button id=generate>Generate</button></section></details>
+<script src=core.js></script><script src=popup.js></script>
