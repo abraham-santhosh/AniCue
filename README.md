@@ -48,7 +48,16 @@ Start-AniCue.cmd
 
 On macOS or Linux, start Ollama and run `python3 start.py` from the repository root.
 
-**Font selection:** The current AI helper chooses among Arial, Georgia, Trebuchet MS, Impact, Courier New and Verdana. For any other font, select it manually after generating and before saving.
+## AI theme generation limitations
+
+Ollama generates four values per theme: a name, a font choice, a text color and an accent color.
+
+- **Font choice.** The generator can select Arial, Georgia, Trebuchet MS, Impact, Courier New or Verdana. The manual dropdown offers 16 font names. Chrome may substitute a fallback if a font is missing on your device.
+- **Visual effects.** Prompts such as “dark gothic” influence the font and colors. The generator cannot create new lettering, change outline thickness or shadows, or add glow, gradients or animation. Adjust size separately with the **Size** slider.
+- **Accent visibility.** The preview highlights a sample word. Ordinary YouTube captions often use only the **Text** color. The generator does not analyze dialogue to pick keywords.
+- **Speed and reliability.** Results vary by local model. CPU-only generation can be slow, and a model may return an invalid theme. If that happens, try a shorter prompt or choose the font and colors manually.
+
+**Example:** For “Times New Roman, dark gothic,” generate the color palette first. Then select **Times New Roman** in the font dropdown and click **Save**. The generator cannot select that font directly.
 
 ## Share a theme
 
