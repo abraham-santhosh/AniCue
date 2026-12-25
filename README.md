@@ -83,6 +83,17 @@ Save it as a JSON file and choose **Theme studio → Import theme JSON → Choos
 
 The extension reads caption elements on `www.youtube.com` and uses Chrome storage for preferences and saved themes. AI design sends the prompt to `127.0.0.1:8765/theme`. The helper calls local Ollama on port 11434. The theme request does not include video audio or transcripts. The helper accepts requests from Chrome extension origins, so run it only when needed.
 
+## Future Scope
+
+These ideas are under consideration for future releases. The priority is to keep everyday caption styling fast and usable without Ollama.
+
+- **Font selection** — Let Theme studio use all 16 fonts and honor a font named in a prompt. Warn when a selected font is missing on the device.
+- **Readability controls** — Add adjustable outlines, shadows, background opacity and line spacing, with a preview against light and dark scenes.
+- **Caption placement** — Let viewers drag captions away from on-screen text and remember their preferred position in fullscreen.
+- **Theme management** — Support renaming, duplicating and deleting saved themes. Let viewers preview an imported theme before applying it.
+- **Local AI performance** — Let users choose an installed Ollama model, cancel a slow request and retry without losing their current theme.
+- **Compatibility testing** — Add browser tests for YouTube layout changes, fullscreen playback and captions in scripts such as Malayalam and Japanese.
+
 ## Development
 
 No build step is required. The extension uses Manifest V3, JavaScript, HTML and CSS. To check integration manually, pause a captioned video, change the text color and font, then reload the page and verify that both settings persist.
