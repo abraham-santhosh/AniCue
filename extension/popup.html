@@ -1,18 +1,31 @@
-<!doctype html><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:366px;background:#13151e;color:#f4f3fc;font:14px Arial;padding:18px}
-header,label,section{display:flex;justify-content:space-between;align-items:center;gap:7px}header{font:bold 22px Georgia;margin-bottom:14px}
-#preview{height:128px;background:radial-gradient(circle at 75% 32%,#ffdfaa 0 9%,transparent 9.5%),linear-gradient(164deg,transparent 54%,#383356 54% 62%,#232138 62%),linear-gradient(#7060af,#ffab87);border-radius:14px;display:grid;align-items:end;padding:12px 4px;font-size:21px;text-shadow:1px 2px 3px black;-webkit-text-stroke:2px black;paint-order:stroke fill}
-button,select,input[type=text]{background:#252836;color:inherit;border:1px solid #393b4b;border-radius:8px;padding:9px;min-width:0;flex:1}button,summary{cursor:pointer}button:hover,button.chosen{background:#57467c;border-color:#c5abff}#themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}label{padding:5px 0}input{accent-color:#c0a2ff}input[type=color]{border:0;background:none;width:36px}details{border-top:1px solid #333644;padding:11px 0}summary{font-weight:bold}section{margin-top:9px}small,#status{display:block;color:#c5bbdc;line-height:1.4;margin:8px 0}#status{color:#a9ebd2}input[type=file]{max-width:100%}
-details{margin-top:12px}button{overflow-wrap:anywhere}#line{text-align:center}</style>
-<header>AniCue</header>
+<!doctype html><html lang=en><meta charset=utf-8><title>AniCue</title>
+<link rel=stylesheet href=popup.css>
+<header><img src="icons/48.png" alt="">AniCue<button id=reset>Reset</button></header>
 <div id=preview><div id=line></div></div>
+<div class="row section"><span id=count>Themes</span><button id=mine>My themes</button></div>
 <div id=themes></div>
-<section><select id=font aria-label="Font"></select> Text<input type=color id=base> Accent<input type=color id=accent></section>
-<label>Size<input id=size type=range min=18 max=56><output id=num></output></label>
-<div id=status role=status></div>
-<details><summary>Theme studio</summary>
-<section><input id=name type=text placeholder="Theme name" maxlength=30><button id=save>Save</button><button id=export>Export</button></section>
-<small>Import theme JSON</small><input type=file id=import accept=".json">
-<small>AI design requires the local helper and Ollama.</small>
-<section><input type=text id=prompt placeholder="e.g. icy blue gothic"><button id=generate>Generate</button></section></details>
-<script src=core.js></script><script src=popup.js></script>
+<div class=row><button id=font aria-label="Choose font"></button><label>Text <input type=color id=text></label><label><span id=second>Accent</span><input type=color id=accent><input type=color id=end hidden></label></div>
+<div id=sizeRow></div>
+<div class=row><label><input id=gradient type=checkbox> Gradient</label><label><input id=italic type=checkbox> Italic</label><label><input id=underline type=checkbox> Underline</label></div>
+<details><summary>Typography</summary><div id=type></div></details>
+<details id=langPanel><summary>Language fonts</summary>
+<p>Choose a font for each caption language. Shared scripts may use the same match.</p>
+<div class=row><select id=lang aria-label="Caption language"></select><button id=override>Use default</button></div>
+<button id=clearRule>Use main font</button></details>
+<details><summary>Outline &amp; background</summary><div class=row><label>Outline <input type=color id=edge></label><label>Background <input type=color id=bg></label></div><div id=effects></div></details>
+<details><summary>Position</summary><p>Drag captions on the video. Double-click to reset.</p><div id=coords></div><button id=center>Reset position</button></details>
+<details id=studio><summary>Theme studio</summary>
+<input type=text id=name maxlength=30 placeholder="Theme name" aria-label="Theme name">
+<div class=row><button class=primary id=save>Save new</button><button id=edit>Update</button><button id=del>Delete</button></div>
+<div class=row><button id=export>Export JSON</button><button id=import>Import JSON</button><input type=file hidden id=file accept=".json"></div>
+</details>
+<div role=status id=msg></div>
+<dialog id=picker aria-labelledby=heading>
+<div class=row><strong id=heading>Choose font</strong><button id=close>Done</button></div>
+<input type=search id=search aria-label="Search fonts" placeholder="Search by font name">
+<div class=row id=filters><button data-group=all>All</button><button data-group=bundle>Included</button><button data-group=system>System</button><button data-group=mine>Mine</button></div>
+<div id=fontList></div>
+<div id=notice role=status></div><button id=upload class=primary>Import font</button>
+<input id=fontFile type=file hidden accept=".ttf,.otf,.woff2">
+</dialog>
+<script src=catalog.js></script><script src=faces.js></script><script src=core.js></script><script src=picker.js></script><script src=popup.js></script></html>
