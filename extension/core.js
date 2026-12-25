@@ -3,53 +3,34 @@ fonts.push('Calibri','Cambria','Candara','Comic Sans MS','Consolas','Garamond','
 const themes=[
  ['Ink',0,'#ffffff','#ffd275'],['Sakura',2,'#fff2f8','#ff99be'],['Arcade',4,'#a4fbff','#62ffd0'],['Cinema',1,'#ffe68a','#ffffff'],['Impact',3,'#ffffff','#ff795b'],['Frost',5,'#ebf5ff','#89bcff']
 ];
-const defaults={theme:themes[0],size:32,dual:true,contrast:true,move:true,mood:true,voices:true,punch:true};
-function valid(t){return Array.isArray(t)&&t.length===4&&typeof t[0]==='string'&&t[0].length<=30&&Number.isInteger(t[1])&&fonts[t[1]]&&t.slice(2).every(c=>/^#[0-9a-f]{6}$/i.test(c))}
-function draw(el,c,p){
- const [name,f,base,accent]=p.theme;
- const mood=p.mood?c.emotion:'';
- let color=base;
- if(p.voices&&c.speaker){
- let h=0;for(const ch of c.speaker)h=(31*h+ch.charCodeAt(0))%360;
- color='hsl('+h+' 95% 79%)';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const base={font:0,text:'#ffffff',accent:'#ffd275',size:32,weight:700,italic:false,underline:false,spacing:0,words:0,leading:125,stroke:2,edge:'#141224',shadow:3,bg:'#10121e',opacity:0,radius:8};
+const ranges={font:[0,fonts.length-1],size:[16,60],weight:[300,900],spacing:[-1,6],words:[0,16],leading:[100,180],stroke:[0,6],shadow:[0,16],opacity:[0,100],radius:[0,32]};
+function clean(v,strict=false){
+ if(!v||typeof v!=='object'||Array.isArray(v))throw Error('Invalid style');
+ const out={...base};
+ for(const k in out){
+  if(!(k in v))continue;
+  const x=v[k],r=ranges[k];
+  if(r?Number.isInteger(x)&&x>=r[0]&&x<=r[1]:typeof base[k]==='boolean'?typeof x==='boolean':typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x))out[k]=x;
+  else if(strict)throw Error('Invalid '+k)
  }
- Object.assign(el.style,{fontFamily:fonts[f]+',sans-serif',color,fontStyle:['sad','whisper'].includes(mood)?'italic':'normal',fontWeight:mood==='angry'?900:700,lineHeight:'1.24',textAlign:'center',whiteSpace:'pre-line',overflowWrap:'anywhere'});
- el.replaceChildren();
- if(c.translation&&p.order){
-  function addPair(parent,en,ja){
-   const source=document.createElement('div'),target=document.createElement('div');
-   source.textContent=en;target.textContent=ja;target.lang='ja';
-   target.style.color=accent;target.style.fontFamily='"Yu Gothic","Meiryo",sans-serif';
-   const top=p.order==='above'?target:source,bottom=top===source?target:source;
-   top.style.fontSize='.78em';parent.append(top,bottom)
-  }
-  if(Array.isArray(c.pairs)&&c.pairs.length&&p.paired){
-   const wrap=document.createElement('div');
-   wrap.style.cssText='display:flex;flex-wrap:wrap;gap:.26em .55em;align-items:end;justify-content:center';
-   for(const [en,ja] of c.pairs){
-    const part=document.createElement('div');part.style.maxWidth='100%';addPair(part,en,ja);wrap.append(part)
-   }
-   el.append(wrap)
-  }else addPair(el,c.text,c.translation);
-  return
- }
- const words=c.text.split(/(\s+)/);
- const key=c.focus||(/!/.test(c.text)?words.filter(w=>w.trim()).at(-1):'');
- for(const w of words){
- if(p.punch&&key&&w.toLowerCase().includes(key.toLowerCase())){
- const b=document.createElement('strong');b.textContent=w;b.style.color=mood==='angry'?'#ff795f':accent;b.style.fontSize=mood==='excited'?'1.32em':'1.16em';el.append(b);
- }else el.append(w);
- }
- if(p.dual&&c.translation){const s=document.createElement('div');s.textContent=c.translation;s.style.fontSize='.76em';el.append(s)}
+ return out
 }
-function parse(src){
- const secs=s=>s.replace(',','.').split(':').reduce((a,b)=>60*a+Number(b),0);
- const rows=src.trim().startsWith('[')?JSON.parse(src):src.replace(/\r/g,'').split(/\n\s*\n/).flatMap(block=>{
- const lines=block.split('\n'),i=lines.findIndex(l=>l.includes('-->'));if(i<0)return [];
- const [a,b]=lines[i].split(/\s*-->\s*/);
- const text=lines.slice(i+1).join('\n').replace(/<[^>]+>/g,'').trim();
- return [{start:secs(a),end:secs(b.split(' ')[0]),text,speaker:text.match(/^([^:\n]{1,24}):/)?.[1]}];
- });
- if(!rows.length||rows.some(c=>!c||!Number.isFinite(c.start)||!Number.isFinite(c.end)||c.start<0||c.end<=c.start||typeof c.text!=='string'||['translation','focus','emotion','speaker'].some(k=>c[k]!=null&&typeof c[k]!=='string')))throw Error('Invalid subtitle track');
- return rows.sort((a,b)=>a.start-b.start)
+function decode(v){
+ if(Array.isArray(v)&&v.length===4)v={name:v[0],style:{font:v[1],text:v[2],accent:v[3]}};
+ if(typeof v?.name!=='string'||!v.name.trim()||v.name.length>30||!v.style||!['font','text','accent'].every(k=>k in v.style))throw Error('Choose an AniCue theme file.');
+ return {name:v.name.trim(),style:clean(v.style,true)}
+}
+const presets=themes.map(decode);
+function render(el,str,s,px,preview=false){
+ const ratio=px/32;
+ Object.assign(el.style,{fontFamily:'"'+fonts[s.font]+'", sans-serif',fontSize:px+'px',fontWeight:s.weight,fontStyle:s.italic?'italic':'normal',textDecoration:s.underline?'underline':'none',color:s.text,letterSpacing:s.spacing*ratio+'px',wordSpacing:s.words*ratio+'px',lineHeight:s.leading/100,textAlign:'center',whiteSpace:'pre-line',overflowWrap:'anywhere',padding:'.1em .32em',background:s.bg+Math.round(255*s.opacity/100).toString(16).padStart(2,'0'),borderRadius:s.radius*ratio+'px',webkitTextStroke:(2*s.stroke*ratio)+'px '+s.edge,paintOrder:'stroke fill',textShadow:s.shadow?'0 .06em '+s.shadow*ratio+'px #000c':'none'});
+ el.replaceChildren();
+ const m=(preview||str.includes('!'))&&str.match(/\S+\s*$/);
+ if(m){const strong=document.createElement('span');strong.textContent=m[0];strong.style.color=s.accent;el.append(str.slice(0,m.index),strong)}
+ else el.textContent=str
+}
+function legacy(data){
+ try{return {...decode(data.prefs.theme).style,size:clamp(+data.prefs.size||32,16,60)}}catch{return {...base}}
 }

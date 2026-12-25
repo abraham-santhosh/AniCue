@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{width:376px;margin:0;padding:12px 18px;background:#13151f;color:#f5f4ff;font:14px/1.35 Arial,sans-serif;color-scheme:dark;accent-color:#b99dfc}header,.row,label,.range{display:flex;align-items:center;gap:9px}header{font:bold 23px Georgia;letter-spacing:-.6px;margin-bottom:10px}header img{width:38px;margin-left:-5px}#reset{margin-left:auto;background:none;border:0;color:#c9bbff;font-size:13px;padding:6px}
+#preview{display:grid;place-items:end center;background:#343555 url(scene.png) center 55%/cover;height:114px;padding:9px;border-radius:13px;overflow:hidden}#line{max-width:100%}
+button,select,input[type=text]{font:inherit;min-width:0;color:inherit;background:#252937;border:1px solid #383c4c;border-radius:9px;padding:8px;cursor:pointer}select{flex:1}input[type=text]{cursor:text;width:100%;margin:2px 0 8px}
+#themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;max-height:126px;overflow:auto}#themes button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:36px}
+button:hover:not(:disabled),button.chosen{background:#50436f;border-color:#c3adff}button:disabled{opacity:.45;cursor:default}input[type=color]{width:32px;height:26px;border:0;background:none;padding:0;cursor:pointer}input::-webkit-color-swatch{border-radius:4px;border:1px solid #ffffff38}label{gap:5px;font-size:13px}.row{justify-content:space-between;margin-bottom:6px}.row button{flex:1}button.primary{background:#baa2ff;color:#211439;font-weight:bold}.range{margin:6px 0;min-height:23px}.range span{width:86px}.range input{flex:1;min-width:0;cursor:pointer}.range output{min-width:49px;text-align:right;font-variant-numeric:tabular-nums;color:#d1c6eb}
+details{border-top:1px solid #303442;padding:0 0 1px}details[open]{padding-bottom:8px}summary{display:flex;cursor:pointer;font-weight:600;padding:10px 0;justify-content:space-between}summary:after{content:'＋';color:#b9a3f5}details[open] summary:after{content:'−'}p{font-size:13px;color:#c6c5d4;margin:0 0 9px}#msg:not(:empty){padding:8px 0;color:#c4eadf;font-size:13px}#del{color:#ffb6c4}#generate{width:100%}
+body:has(details[open]) #preview{height:82px}
+body:has(details[open]) summary{padding:6px 0}
+body:has(details[open]) #themes{margin:8px 0}
+body:has(details[open]) .range{min-height:20px;margin:4px 0}
+body:has(#studio[open]) #preview{display:none}
+body:has(#studio[open]) #themes{max-height:80px}
+body:has(#studio[open]) #font,body:has(#studio[open]) #sizeRow{display:none}
+body:has(#studio[open]) #themes+.row{display:none}
+#studio[open] button{padding:6px}
+body:has(#generate):has(#studio[open]) summary{padding:4px 0}
